@@ -5,8 +5,8 @@ transcrição ou registro automático de uma reunião antes de usar as informaç
 Compara **valores, quantidades e prazos** e mostra trechos das duas fontes para
 conferência humana. Nenhuma fonte é considerada automaticamente correta.
 
-Projeto individual da Capacitação em Agentes de IA — TrendsIA, do Núcleo Softex
-Campinas. Estado: primeiro fluxo local em desenvolvimento; sem entrega final.
+Projeto individual da Capacitação em Agentes de IA — TrendsIA, do Núcleo
+Softex Campinas.
 
 ## Funcionamento e justificativa
 
@@ -44,12 +44,23 @@ python3.12 -m venv .venv
 Copie `.env.example` para `.env` se ainda não tiver o arquivo local:
 
 ```bash
-cp -n .env.example .env
+if [ ! -e .env ] && [ ! -L .env ]; then
+  cp .env.example .env
+fi
 ```
 
-Preencha `GROQ_API_KEY` com sua chave e mantenha `GROQ_MODEL=openai/gpt-oss-120b`.
-Variáveis já definidas no ambiente têm precedência sobre o arquivo. A chave
-nunca deve ser publicada. O `.env` e a `.venv` são ignorados pelo Git.
+Preencha `GROQ_API_KEY` com sua chave. Os demais valores podem ser ajustados
+no `.env` ou como variáveis do processo, que têm precedência sobre o arquivo.
+
+| Variável | Padrão se ausente | Para que serve |
+| --- | --- | --- |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Modelo usado pela API. |
+| `GROQ_MAX_COMPLETION_TOKENS` | `1800` | Limite de geração, em tokens. Use um inteiro positivo. |
+| `GROQ_TIMEOUT_SECONDS` | `45` | Tempo limite de comunicação HTTP, em segundos. Use um número positivo e finito, com ponto para decimais. |
+
+Valores vazios ou inválidos para os limites são rejeitados antes da leitura
+dos textos. O `.env` e a `.venv` são ignorados pelo Git. Mantenha a chave
+apenas no ambiente local.
 
 Criação e uso da chave: [documentação da Groq](https://console.groq.com/docs/quickstart).
 Plano, disponibilidade e [limites](https://console.groq.com/docs/rate-limits)
@@ -74,11 +85,19 @@ Esse exemplo compara R$ 15 mil com R$ 50 mil, 20 participantes com vinte pessoas
 dois prazos diferentes e uma duração presente em apenas uma fonte. A resposta
 observada está em [primeira execução](evidencias/primeira-execucao.md).
 
+O diagnóstico vai para `stderr` e contém a duração da comparação quando a
+chamada tem sucesso ou uma mensagem de erro em caso de falha. A tabela
+continua em `stdout`. Para guardar apenas o diagnóstico localmente:
+
+```bash
+.venv/bin/python comparador.py < exemplos/entrada.txt 2> execucao.log
+```
+
 ## Verificação atual
 
-A primeira execução com o exemplo e a repetição após os ajustes do
-Intermediário usaram a API real da Groq. Para repetir, use o comando acima
-(consome cota do serviço).
+O exemplo foi executado com a API real da Groq no Básico, no Intermediário
+e durante a reprodução do Avançado em uma nova `.venv`. Para repetir, use o
+comando do exemplo (consome cota do serviço).
 
 Também foi verificada a sintaxe localmente, sem chamada à API:
 
@@ -88,14 +107,15 @@ Também foi verificada a sintaxe localmente, sem chamada à API:
 
 Os testes locais verificaram o bloqueio de entrada vazia, chave ausente e
 modelo em branco. As chamadas reais verificaram a rejeição de uma chave
-inválida e de um modelo inexistente. Os testes de falhas do serviço simulam
-as respostas e exceções HTTP sem acessar a API. Execute a partir da raiz:
+inválida e de um modelo inexistente. A suíte local verifica também os limites
+configuráveis e simula respostas e exceções HTTP. Execute a partir da raiz:
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Os comandos e resultados estão no [registro do Intermediário](evidencias/intermediario.md).
+Os comandos e resultados estão nos registros do
+[Intermediário](evidencias/intermediario.md) e do [Avançado](evidencias/avancado.md).
 
 ## Estrutura
 
@@ -105,14 +125,12 @@ Os comandos e resultados estão no [registro do Intermediário](evidencias/inter
 - `requirements.in` / `requirements.txt`: dependências diretas e versões resolvidas.
 - `.env.example`: nomes das variáveis, sem chave real.
 - `exemplos/entrada.txt`: dois registros fictícios terminados por FIM.
-- `tests/test_falhas_servico.py`: testes locais de falhas HTTP, validação de respostas e apresentação.
+- `tests/`: testes locais de configuração, falhas HTTP, validação de respostas e apresentação.
 - `evidencias/primeira-execucao.md`: resultado e limites do primeiro teste real.
 
 ## Limites conhecidos
 
 - Até 6.000 caracteres somando as duas entradas; somente textos curtos.
-- Nesta versão, limite de geração de 1.800 tokens e timeout HTTP de 45 segundos,
-  definidos no código; parâmetros serão revisados nos próximos marcos.
 - A aplicação usa recursos específicos do GPT-OSS (esforço de raciocínio baixo).
   Trocar apenas o nome do modelo pode exigir ajustes na chamada.
 - A saída textual ainda não é validada automaticamente contra as fontes.
@@ -120,7 +138,14 @@ Os comandos e resultados estão no [registro do Intermediário](evidencias/inter
 - O modelo pode inventar, omitir ou associar informações incorretamente; conferir
   as fontes antes de agir. Concordância não comprova a veracidade da reunião.
 - Sem áudio, integração com reuniões, edição automática de fontes ou envio de ações.
-- O script não grava textos/respostas em logs. Use material fictício ou autorizado
-  para transmissão ao provedor; o exemplo publicado é inteiramente fictício.
+- Os diagnósticos contêm apenas duração ou mensagem de erro. Use material
+  fictício ou autorizado para transmissão ao provedor.
 
-Relatório final, vídeo e marcações dos três níveis ainda não estão disponíveis.
+## Artefatos da entrega
+
+O [relatório de execução](RELATORIO_EXECUCAO.md) reúne a evolução do
+projeto, as decisões e os resultados dos testes.
+
+O vídeo mostra o comparador em execução. [Vídeo de demonstração](https://youtu.be/L7CKQp6Xarw)
+
+As versões de cada marco ficam nas [tags do projeto](https://github.com/ASCCJR/TrendsIA/tags).

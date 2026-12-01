@@ -74,7 +74,7 @@ class TestFalhasServico(unittest.TestCase):
                 )
 
     def test_corpo_vazio_ou_sem_json_exibe_aviso(self):
-        for corpo in (b"", b"<html>Resposta inesperada</html>"):
+        for corpo in (b"", b"<html>Resposta inesperada</html>", b"\xff"):
             with self.subTest(corpo=corpo):
                 resposta = httpx.Response(200, request=self.requisicao, content=corpo)
                 self.conferir_falha(self.executar(resposta=resposta), "Resposta inválida do serviço.")
@@ -89,4 +89,4 @@ class TestFalhasServico(unittest.TestCase):
         self.assertEqual(codigo, 0)
         self.assertIn("Comparação sugerida pela IA", saida)
         self.assertIn("Comparação fictícia.", saida)
-        self.assertEqual(erros, "")
+        self.assertRegex(erros, r"^Comparação concluída em \d+\.\d{2} s\.\n$")
