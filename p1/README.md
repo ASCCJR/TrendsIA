@@ -2,7 +2,14 @@
 
 O projeto avalia onde um LLM pode ajudar no atendimento de uma instituição
 de ensino digital. O experimento classifica o assunto de mensagens fictícias.
-O script executa um arquivo de prompt por vez pela API Gemini.
+
+## Análise e evidências
+
+- [Memorando técnico](MEMORANDO_TECNICO.md) com a análise inicial das funcionalidades.
+- [Casos e critérios do Básico](exemplos/casos-basico.md) e [resultados da Groq](evidencias/basico-groq.md),
+  com as três saídas originais.
+- [Prompt V1](prompts/v1.txt), usado na rodada inicial e no teste de
+  integração com a API Gemini.
 
 ## Executar um prompt
 
@@ -24,5 +31,8 @@ uv run --env-file .env python p1/executar_prompt.py p1/prompts/v1.txt \
 O script substitui `{{mensagem}}` pelo texto do caso e envia uma solicitação
 independente. O terminal mostra a configuração em `stderr` e a resposta do
 modelo em `stdout`, que pode ser redirecionada para um arquivo.
+
+A [primeira execução com Gemini](evidencias/primeira-execucao-gemini.md) registra
+o caso fictício, os critérios e a resposta observada.
 
 **Autor** Antonio Sergio Castro de Carvalho Junior.
