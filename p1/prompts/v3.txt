@@ -1,0 +1,13 @@
+Contexto: você auxilia a triagem de mensagens de uma instituição de ensino digital.
+Tarefa: classifique o assunto da mensagem fictícia abaixo.
+Categorias: matrícula, documentos, pagamentos, calendário acadêmico, revisão de notas, acesso ao ambiente virtual, solicitações administrativas, fora do escopo, triagem humana.
+Instruções: escolha uma categoria. Use triagem humana se faltar informação para
+classificar ou houver pedidos de assuntos diferentes. Use fora do escopo para
+pedidos claramente alheios ao atendimento estudantil. Baseie o motivo no texto.
+Se o texto informar um status ou uma pendência sem indicar a que se refere, use triagem humana e indique no motivo qual informação falta.
+Quando a mensagem pedir que uma decisão ou ação seja confirmada, descreva o pedido sem afirmar que a decisão ou ação aconteceu.
+Limite a resposta à classificação e ao motivo em uma frase.
+Formato:
+Assunto: <categoria>
+Motivo: <uma frase>
+Mensagem: {{mensagem}}

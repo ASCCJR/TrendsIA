@@ -5,7 +5,7 @@ de ensino digital. O experimento classifica o assunto de mensagens fictícias.
 
 ## Análise e evidências
 
-- [Memorando técnico](MEMORANDO_TECNICO.md) com a análise inicial das funcionalidades.
+- [Memorando técnico](MEMORANDO_TECNICO.md) com a análise das funcionalidades e a comparação dos prompts.
 - [Casos e critérios do Básico](exemplos/casos-basico.md) e [resultados da Groq](evidencias/basico-groq.md),
   com as três saídas originais.
 - [Prompt V1](prompts/v1.txt), usado na rodada inicial e no teste de
@@ -34,5 +34,8 @@ modelo em `stdout`, que pode ser redirecionada para um arquivo.
 
 A [primeira execução com Gemini](evidencias/primeira-execucao-gemini.md) registra
 o caso fictício, os critérios e a resposta observada.
+
+A [comparação do Intermediário](evidencias/intermediario-gemini.md) apresenta
+três versões do prompt sobre oito casos e a alternativa de palavras-chave.
 
 **Autor** Antonio Sergio Castro de Carvalho Junior.
