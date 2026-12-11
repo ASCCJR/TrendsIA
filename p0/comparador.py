@@ -40,7 +40,7 @@ class ErroComparador(ValueError):
 
 def carregar_configuracao() -> tuple[str, str, int, float]:
     """Lê e valida o acesso, o limite de geração e o timeout."""
-    load_dotenv(Path(__file__).resolve().parent / ".env", interpolate=False)
+    load_dotenv(Path(__file__).resolve().parents[1] / ".env", interpolate=False)
     chave = os.getenv("GROQ_API_KEY", "").strip()
     modelo = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
     if not chave or not modelo:
