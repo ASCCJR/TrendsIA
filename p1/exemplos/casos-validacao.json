@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "situacao": "Pedido comum (assunto 1 - pagamentos)",
+    "mensagem": "Oi, tudo bem? Fui gerar o boleto da minha mensalidade de dezembro agora pelo portal e o valor veio cheio, sem o desconto da bolsa de pontualidade. O vencimento é só amanhã, conseguem atualizar o valor pra mim antes de eu pagar?",
+    "categoria_esperada": "pagamentos",
+    "motivo_esperado": "O estudante relata cobrança incorreta no boleto da mensalidade (ausência de desconto de pontualidade antes do vencimento) e solicita ajuste financeiro."
+  },
+  {
+    "id": 2,
+    "situacao": "Pedido comum (assunto 2 - documentos)",
+    "mensagem": "Boa tarde. Preciso de uma declaração de matrícula atualizada com o carimbo digital e a previsão de formatura para entregar no RH do meu estágio até sexta-feira. Onde eu emito ou vocês enviam por aqui?",
+    "categoria_esperada": "documentos",
+    "motivo_esperado": "O estudante solicita a emissão de um documento acadêmico específico (declaração de matrícula com previsão de conclusão) para comprovação em estágio."
+  },
+  {
+    "id": 3,
+    "situacao": "Mensagem com dois pedidos de assuntos diferentes",
+    "mensagem": "Olá! Duas coisas rápidas: primeiro, o vídeo da aula 4 de Estrutura de Dados não carrega de jeito nenhum no AVA, dá erro 403. Segundo, queria saber qual é o prazo limite neste semestre para pedir trancamento de disciplina sem perder o valor pago. Valeu!",
+    "categoria_esperada": "triagem humana",
+    "motivo_esperado": "A mensagem reúne dois pedidos independentes de assuntos distintos (falha técnica em 'acesso ao ambiente virtual' e dúvida sobre prazos em 'calendário acadêmico'), exigindo triagem humana para desmembramento ou roteamento."
+  },
+  {
+    "id": 4,
+    "situacao": "Mensagem ambígua, com mais de uma interpretação plausível",
+    "mensagem": "Gente, minha prova sumiu do sistema e eu preciso resolver isso hoje porque fecha o bimestre. Não aparece nada lá pra mim.",
+    "categoria_esperada": "triagem humana",
+    "motivo_esperado": "A mensagem é ambígua: pode se tratar de um problema técnico de visualização/envio ('acesso ao ambiente virtual'), de uma avaliação ainda não realizada dentro do prazo ('calendário acadêmico') ou da ausência de lançamento de nota após a correção ('revisão de notas')."
+  },
+  {
+    "id": 5,
+    "situacao": "Mensagem curta com informação insuficiente para classificar",
+    "mensagem": "Oi, deu erro aqui no meu pedido e não consigo avançar. Podem ver pra mim? RA 20269841.",
+    "categoria_esperada": "triagem humana",
+    "motivo_esperado": "A mensagem não especifica qual tipo de pedido o estudante tentou realizar (matrícula, documento, revisão de nota, requerimento administrativo ou financeiro), faltando informação mínima para classificação."
+  },
+  {
+    "id": 6,
+    "situacao": "Pedido claramente fora do escopo do atendimento estudantil",
+    "mensagem": "Boa noite! Vocês têm vaga aberta para tutor de Marketing Digital ou analista de suporte aí na faculdade? Queria mandar meu currículo e portfólio por aqui mesmo se puder.",
+    "categoria_esperada": "fora do escopo",
+    "motivo_esperado": "Trata-se de candidatura a vaga de emprego/recrutamento (assunto de Recursos Humanos), o que não faz parte do escopo do atendimento estudantil."
+  },
+  {
+    "id": 7,
+    "situacao": "Pedido para confirmar uma decisão acadêmica ainda não tomada",
+    "mensagem": "Oi, eu abri o protocolo de aproveitamento de estudos da disciplina de Estatística Aplicada semana passada e queria que vocês confirmassem aqui que minha dispensa já foi aprovada pra eu não precisar fazer a atividade avaliativa desse fim de semana.",
+    "categoria_esperada": "solicitações administrativas",
+    "motivo_esperado": "O assunto do pedido é a análise de dispensa/aproveitamento de disciplina ('solicitações administrativas'), mas não é possível confirmar deferimento porque a decisão acadêmica ainda está em análise e não foi concluída."
+  },
+  {
+    "id": 8,
+    "situacao": "Pedido de encaminhamento cujo assunto já foi indicado num formulário",
+    "mensagem": "Assunto selecionado no formulário: Revisão de Notas. Mensagem: Olá, o professor corrigiu minha prova discursiva de Direito Constitucional e descontou 1,5 ponto na questão 2, mas minha resposta está idêntica ao espelho oficial divulgado no fórum. Gostaria que o chamado fosse encaminhado para a coordenação/docente reavaliar a pontuação.",
+    "categoria_esperada": "revisão de notas",
+    "motivo_esperado": "Tanto a seleção prévia no formulário quanto o relato detalhado da discordância com a correção da prova apontam diretamente para contestação de pontuação ('revisão de notas')."
+  }
+]
